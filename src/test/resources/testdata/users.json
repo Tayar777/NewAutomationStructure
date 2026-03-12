@@ -1,0 +1,18 @@
+{
+  "validUser": {
+    "email": "yourEmail@domain.com",
+    "password": "password"
+  },
+  "invalidUser": {
+    "email": "wrong@mail.com",
+    "password": "password"
+  },
+  "newUser": {
+    "email": "yourEmail@domain.com",
+    "password": "password"
+  },
+  "oldUser": {
+    "email": "yourEmail@domain.com",
+    "password": "password"
+  }
+}

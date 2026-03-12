@@ -1,0 +1,37 @@
+package utils;
+
+import java.io.InputStream;
+import java.util.Properties;
+
+public class ConfigReader {
+
+    private static Properties properties;
+
+    static {
+
+        String env = System.getProperty("env");
+
+        if (env == null) {
+            env = "test";   // default environment
+        }
+
+        String fileName = "config-" + env + ".properties";
+
+        properties = new Properties();
+
+        try (InputStream input = ConfigReader.class
+                .getClassLoader()
+                .getResourceAsStream(fileName)) {
+
+            properties.load(input);
+
+        } catch (Exception e) {
+            throw new RuntimeException("Failed to load " + fileName);
+        }
+    }
+
+    public static String get(String key) {
+        return properties.getProperty(key);
+    }
+
+}
